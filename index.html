@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 7: Air Masses and Fronts</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lab 7: Air Masses and Fronts</h1>
+            <p>Identifying Air Masses and Analyzing Surface Weather Maps (30 Points)</p>
+        </div>
+
+        <div class="content">
+            <!-- Introduction Section -->
+            <div class="section">
+                <h2>Introduction to Air Masses</h2>
+                <div class="intro-box">
+                    <p>An <strong>air mass</strong> is a large body of air with relatively uniform temperature and moisture characteristics. Air masses form over large land or water surfaces (source regions) and take on the characteristics of that surface. Their moisture is classified as <strong>maritime (m)</strong> for moist or <strong>continental (c)</strong> for dry. Their temperature is classified as <strong>Arctic (A)</strong>, <strong>Polar (P)</strong>, or <strong>Tropical (T)</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Question 1 -->
+            <div class="section">
+                <h3>Question 1: North American Air Masses</h3>
+                <div class="question">
+                    <label class="question-label">
+                        1. Based on the source regions shown by the ovals in the figure below, identify each type of air mass influencing North America (mT, mP, cT, cP, and cA).
+                        <span class="question-points">(7 pts)</span>
+                    </label>
+                </div>
+                <div class="diagram-container">
+                    <img src="airmasses.png" alt="Map of North American air mass source regions.">
+                    <p class="image-caption">Figure 1: Typical air mass source regions for North America.</p>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Label</th>
+                                <th>Air Mass Type</th>
+                                <th>Label</th>
+                                <th>Air Mass Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>a.</td>
+                                <td><input type="text" id="q1a" placeholder="e.g., cA"></td>
+                                <td>e.</td>
+                                <td><input type="text" id="q1e" placeholder="e.g., cA"></td>
+                            </tr>
+                             <tr>
+                                <td>b.</td>
+                                <td><input type="text" id="q1b" placeholder="e.g., cA"></td>
+                                <td>f.</td>
+                                <td><input type="text" id="q1f" placeholder="e.g., cA"></td>
+                            </tr>
+                             <tr>
+                                <td>c.</td>
+                                <td><input type="text" id="q1c" placeholder="e.g., cA"></td>
+                                <td>g.</td>
+                                <td><input type="text" id="q1g" placeholder="e.g., cA"></td>
+                            </tr>
+                             <tr>
+                                <td>d.</td>
+                                <td><input type="text" id="q1d" placeholder="e.g., cA"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Surface Analysis Section -->
+            <div class="section">
+                <h2>Surface Map Analysis</h2>
+                <div class="intro-box">
+                    <p><strong>Fronts</strong> are boundaries that separate air masses with different temperature and/or moisture characteristics. They can be identified by sharp temperature gradients, moisture gradients, or changes in wind direction. The tasks below require you to analyze a surface map by drawing isobars and fronts.</p>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Questions 2-7: Surface Map Annotation
+                        <span class="question-points">(16 pts)</span>
+                    </label>
+                    <p>On the map below, perform the following analysis:</p>
+                    <ul>
+                        <li><strong>(2)</strong> Draw isobars at 4-mb intervals (e.g., 1004 mb, 1008 mb, 1012 mb).</li>
+                        <li><strong>(4)</strong> Draw the warm and cold fronts using the correct symbols.</li>
+                    </ul>
+                    <p>After drawing, answer the questions below the map.</p>
+                </div>
+
+                <!-- Drawing Tool -->
+                <div class="curve-widget-wrapper">
+                    <h2>Surface Analysis Drawing Tool</h2>
+                    <div class="stage">
+                        <img id="bg-img" src="blankstationplot-lab7.png" alt="Blank surface analysis map with station models."/>
+                        <canvas id="draw-canvas"></canvas>
+                    </div>
+                    <p class="hint">Click to add points, drag to move, right-click to delete. Use the dropdown to switch between drawing types.</p>
+                    <div class="controls">
+                        <label for="line-select">Drawing Type:</label>
+                        <select id="line-select">
+                        <option value="isobar-1000">Isobar (1000mb)</option>
+                        <option value="isobar-1004">Isobar (1004mb)</option>
+                        <option value="isobar-1008">Isobar (1008mb)</option>
+                        <option value="cold-front">Cold Front</option>
+                        <option value="warm-front">Warm Front</option>
+                        </select>
+                        <button id="undo-last-btn">Undo Last Point</button>
+                        <button id="undo-all-btn">Clear Current Line</button>
+                        <button id="save-btn">Save as PNG</button>
+                    </div>
+                </div>
+
+                <!-- Follow-up questions for the analysis -->
+                <div class="question">
+                     <label class="question-label" for="q3">3. The low-pressure center (L) is located over which state? <span class="question-points">(1 pt)</span></label>
+                     <input type="text" id="q3" name="q3" placeholder="Enter state name">
+                </div>
+                 <div class="question">
+                     <label class="question-label" for="q5a">5. Identify the location of the two primary air masses. <span class="question-points">(2 pts)</span></label>
+                     <div class="input-group">
+                        <label for="q5a">The <strong>maritime tropical (mT)</strong> air mass is influencing the:</label>
+                        <input type="text" id="q5a" name="q5a" placeholder="e.g., Southeastern states">
+                     </div>
+                      <div class="input-group">
+                        <label for="q5b">The <strong>continental polar (cP)</strong> air mass is influencing the:</label>
+                        <input type="text" id="q5b" name="q5b" placeholder="e.g., Northern Plains">
+                     </div>
+                </div>
+                <div class="question">
+                     <label class="question-label" for="q6">6. Which area of the map has cloud cover exceeding 75%? <span class="question-points">(2 pts)</span></label>
+                     <input type="text" id="q6" name="q6" placeholder="e.g., The Great Lakes region">
+                </div>
+                <div class="question">
+                     <label class="question-label" for="q7">7. Name one state where precipitation is occurring. <span class="question-points">(1 pt)</span></label>
+                     <input type="text" id="q7" name="q7" placeholder="Enter state name">
+                </div>
+            </div>
+
+            <!-- Cyclone Questions -->
+            <div class="section">
+                <h2>Mid-Latitude Cyclone Analysis</h2>
+                 <div class="question">
+                    <label class="question-label">
+                        Answer the following questions based on the locations of points "A" through "F" on the idealized storm system below.
+                        <span class="question-points">(7 pts)</span>
+                    </label>
+                </div>
+                <div class="diagram-container">
+                    <img src="idealcyclone.png" alt="Diagram of a mid-latitude cyclone with points A through F.">
+                    <p class="image-caption">Figure 2: Idealized mid-latitude cyclone.</p>
+                </div>
+                <div class="question">
+                     <label for="q8">8. Which point is most likely to experience a thunderstorm? <span class="question-points">(1 pt)</span></label>
+                     <input type="text" id="q8" name="q8" placeholder="Enter letter A-F">
+                </div>
+                 <div class="question">
+                     <label for="q9">9. Which point is most likely to experience an overcast sky with steady, light rain? <span class="question-points">(1 pt)</span></label>
+                     <input type="text" id="q9" name="q9" placeholder="Enter letter A-F">
+                </div>
+                 <div class="question">
+                     <label for="q10">10. Which point is most likely to be warmest? <span class="question-points">(1 pt)</span></label>
+                     <input type="text" id="q10" name="q10" placeholder="Enter letter A-F">
+                </div>
+                <div class="question">
+                     <label for="q11">11. Which point is most likely to be coldest? <span class="question-points">(1 pt)</span></label>
+                     <input type="text" id="q11" name="q11" placeholder="Enter letter A-F">
+                </div>
+                <div class="question">
+                     <label>12. What is the wind direction progression as the storm crosses over point C? <span class="question-points">(3 pts)</span></label>
+                     <div class="input-group">
+                         <label for="q12a">a. Winds at C are first from the:</label>
+                         <input type="text" id="q12a" name="q12a" placeholder="e.g., SE">
+                     </div>
+                     <div class="input-group">
+                         <label for="q12b">b. After the warm front passes, they become:</label>
+                         <input type="text" id="q12b" name="q12b" placeholder="e.g., SW">
+                     </div>
+                     <div class="input-group">
+                         <label for="q12c">c. Finally, after the cold front passes, they become:</label>
+                         <input type="text" id="q12c" name="q12c" placeholder="e.g., NW">
+                     </div>
+                </div>
+            </div>
+
+            <!-- Export Section -->
+            <div class="button-container">
+                <button class="btn-export" onclick="exportAnswers()">📥 Export Answers for Canvas</button>
+                <button class="btn-clear" onclick="clearForm()">🗑️ Clear All Answers</button>
+            </div>
+        </div>
+    </div>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
